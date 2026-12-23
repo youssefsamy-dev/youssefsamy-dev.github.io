@@ -1,0 +1,10 @@
+# البورتفوليو بس هو اللي يتزحف. صفحات الديمو التلاتة noindex ومستبعدة.
+User-agent: *
+Allow: /
+Allow: /index.html
+Disallow: /dentpro.html
+Disallow: /towngym.html
+Disallow: /walm.html
+Disallow: /shots/
+
+# صفحات الديمو نفسها فيها <meta name="robots" content="noindex, nofollow">
