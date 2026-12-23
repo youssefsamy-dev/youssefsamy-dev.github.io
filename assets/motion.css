@@ -1,0 +1,53 @@
+/* ===== حركة مع السكرول (Scroll-Driven Animations) — CSS أصلي، صفر JavaScript =====
+   القواعد:
+   1) كل حاجة جوه @supports (animation-timeline: view()) — المتصفح اللي مش داعم
+      بيشوف المحتوى كامل عادي، ومفيش opacity:0 بره الشرط ده.
+   2) جوه @media (prefers-reduced-motion: no-preference) — اللي طالب تقليل حركة
+      مفيش عنده أي حركة ولا أي حالة مخفية.
+   3) الحركة: ظهور + إزاحة 14px لتحت. مفيش parallax، مفيش zoom، ومفيش لمس للهيرو.
+   4) المدى مربوط بـ cover (مش entry) عشان يكتمل حتى في الأقسام الأطول من الشاشة:
+      entry بيقف ناقص في العناصر الطويلة ويسيب النص شبه شفاف. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes rv-up {
+      from { opacity: 0; translate: 0 14px; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    /* الفوتر ظهور بس بدون إزاحة: الإزاحة على آخر عنصر في الصفحة بتزوّد ارتفاع
+       المستند 14px وتطول شريط السكرول من غير داعي. */
+    @keyframes rv-fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    main > section:not(.hero),
+    .ft {
+      animation: rv-up linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 15%;
+    }
+
+    /* الفوتر أقصر من إنه يستنى 15% من مدى الـcover قبل نهاية الصفحة */
+    .ft { animation-name: rv-fade; animation-range: cover 0% cover 8%; }
+  }
+}
+
+/* احترام صريح لطلب تقليل الحركة — حتى لو متصفح غريب طبّق الأنيميشن */
+@media (prefers-reduced-motion: reduce) {
+  main > section,
+  .ft {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+/* ===== تصحيح مسار روابط الأقسام (#services وخلافه) =====
+   الهيدر ثابت (sticky) وارتفاعه ~78px، والأقسام مكانش عندها scroll-margin،
+   فالقفزة كانت بتنزّل عنوان القسم تحت الهيدر. كمان أول قفزة بتحصل والعنصر
+   لسه مزحزح 14px لتحت، فالمتصفح بيزيد 14px — الهامش ده بيغطي الاتنين. */
+main > section[id] {
+  scroll-margin-top: 96px;
+}

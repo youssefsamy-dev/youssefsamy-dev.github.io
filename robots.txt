@@ -7,4 +7,6 @@ Disallow: /towngym.html
 Disallow: /walm.html
 Disallow: /shots/
 
+Sitemap: https://youssefsamy2132010-eng.github.io/floosy-pages/sitemap.xml
+
 # صفحات الديمو نفسها فيها <meta name="robots" content="noindex, nofollow">
