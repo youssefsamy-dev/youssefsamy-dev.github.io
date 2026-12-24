@@ -1,0 +1,16 @@
+/* صفحة 404 — نفس هوية الموقع، بدون أي صور أو سكربت */
+.nf-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;
+  background:radial-gradient(900px 420px at 80% -10%,rgba(18,183,106,.10),transparent 62%),
+             radial-gradient(700px 380px at 5% 110%,rgba(37,99,235,.10),transparent 60%),#FBFCFE}
+.nf{width:100%;max-width:560px;text-align:right}
+.nf-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0B1220;font-weight:900;font-size:16px;margin-bottom:26px}
+.nf-logo .mk{width:38px;height:38px;border-radius:11px;background:#0B1220;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.5px;flex:none}
+.nf-logo small{display:block;font-size:11.5px;font-weight:600;color:#64748B;margin-top:2px}
+.nf-code{font-size:clamp(64px,16vw,104px);font-weight:900;line-height:1;color:#0B1220;letter-spacing:-3px;margin:0 0 6px}
+.nf-title{font-size:clamp(22px,5vw,30px);font-weight:900;color:#0B1220;margin:0 0 12px}
+.nf-text{font-size:15.5px;line-height:1.9;color:#475569;margin:0 0 24px}
+.nf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.nf-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;
+  font-weight:800;font-size:14.5px;text-decoration:none;color:#0B1220;background:#fff;border:1.5px solid #D8DFEA}
+.nf-btn-main{background:#12B76A;border-color:#12B76A;color:#062015}
+.nf-note{font-size:13px;line-height:1.8;color:#7A8798;margin:0}

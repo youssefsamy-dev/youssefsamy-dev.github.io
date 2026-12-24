@@ -45,7 +45,7 @@ bdi{unicode-bidi:isolate}
 .tel,.num{direction:ltr;unicode-bidi:isolate}
 
 /* شريط تنبيه الصفحات النموذجية (Demo) */
-.demo-bar{background:#F5C518;color:#0B1220;text-align:center;font-size:13px;font-weight:800;line-height:1.7;padding:9px 16px;letter-spacing:.1px;border-bottom:1px solid rgba(0,0,0,.15)}
+.demo-bar{background:#F5C518;color:#0B1220;text-align:center;font-size:13px;font-weight:800;line-height:1.7;padding:9px 16px;letter-spacing:.1px;border-bottom:1px solid rgba(0,0,0,.15);text-wrap:balance}
 .demo-bar a{color:#0B1220;text-decoration:underline}
 
 /* ===== صور المكان (تعريفية) + سطر الوصف للـAI ===== */
