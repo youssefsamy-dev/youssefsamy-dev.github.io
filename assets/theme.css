@@ -235,3 +235,82 @@ html[data-theme="dark"] .pg-clinic .note{color:#7E9A95}
 html[data-theme="dark"] .pg-clinic .sdb801a4a{background:rgba(7,17,15,.95);border-color:var(--line)}
 html[data-theme="dark"] .pg-clinic .s4302b232{background:#0A1A17;border-color:var(--line)}
 html[data-theme="dark"] .pg-clinic .s07fe6299{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.32);color:#fff}
+
+/* =====================================================================
+   إصلاحات التباين في الوضع الفاتح (WCAG 2.2 SC 1.4.3: 4.5:1 للنص العادي)
+   الألوان اتغمقت بنفس درجة اللون (hue) عشان هوية كل صفحة تفضل زي ما هي.
+   ===================================================================== */
+/* زر واتساب: أبيض على #1FAF54 كان 2.87:1 -> #16803E = 5.0:1 (في الوضعين) */
+.btn-wa{background:#16803E}
+.btn-wa:hover{background:#127036}
+/* ملاحظة الفوتر */
+html[data-theme="light"] .pg-index .note{color:#62748E}
+html[data-theme="light"] .pg-cafe .note{color:#826C61}
+/* شريط الكافيه: نص كريمي على #B85C38 كان 3.80:1 -> خلفية #A24A2A = 4.95:1 */
+html[data-theme="light"] .pg-cafe .band{background:#A24A2A}
+html[data-theme="light"] .pg-cafe .band p{color:#FBE7DC}
+/* العيادة */
+html[data-theme="light"] .pg-clinic{--muted:#587570}
+html[data-theme="light"] .pg-clinic .q .stars{color:#A46807}
+html[data-theme="light"] .pg-clinic .q .src{color:#5C7873}
+html[data-theme="light"] .pg-clinic td.px s{color:#5C7A74}
+html[data-theme="light"] .pg-clinic .price s{color:#5C7873}
+html[data-theme="light"] .pg-clinic .note{color:#5C7873}
+
+/* =====================================================================
+   نظام التايب والمسافات
+   المرجع: WCAG 2.2 SC 1.4.12 (المحتوى لازم يتحمل line-height 1.5× و
+   letter-spacing 0.12em من غير فقد محتوى)، وقاعدة التقرير: راجع التايب
+   والمسافات قبل التسليم (بند 37 interface-review). التقرير نفسه بيقول
+   إن المواد الست مالهاش أي مرجع عربي/RTL، فالأرقام هنا من WCAG ومن
+   مقياس الصفحات الحالي نفسه، مش من ذوق.
+   ===================================================================== */
+:root{
+  --fs-title: clamp(24px, 3.2vw, 34px);
+  --fs-h3: clamp(17px, 1.4vw, 18.5px);
+  --fs-h4: clamp(15.5px, 1.2vw, 16.5px);
+  --lh-title: 1.35;
+  --lh-body: 1.85;
+}
+.sec-title, main h2{font-size:var(--fs-title);line-height:var(--lh-title)}
+main h3{font-size:var(--fs-h3);line-height:1.45}
+main h4{font-size:var(--fs-h4);line-height:1.55}
+main p{line-height:var(--lh-body)}
+.sec-head{margin-bottom:clamp(24px,3.4vw,40px)}
+main > section.sec{padding-block:clamp(48px,6vw,88px)}
+h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* ---------- رابط التخطي (وصولية) ---------- */
+.skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:200;background:#0B1220;color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-weight:800;font-size:14px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:0}
+/* مساحة لمس 44px لروابط النافبار */
+@media(min-width:861px){.nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}}
+
+/* ---------- مكونات جديدة (CTA ومحتوى) ---------- */
+.demo-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 16px;background:#0B1220;color:#fff;font-size:13.5px;font-weight:700;text-align:center}
+.demo-cta .btn{padding:10px 16px;font-size:13px;border-radius:999px}
+.demo-cta span{opacity:.92}
+.demo-end .btn{margin-top:18px}
+.hero-line{margin-top:14px;font-size:clamp(14px,1.6vw,16px);font-weight:800;color:var(--brand)}
+.who-grid,.ask-grid{grid-template-columns:repeat(3,1fr)}
+.who,.ask{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.who h3,.ask h3{font-size:17px;font-weight:900}
+.who p,.ask p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.85}
+.work-cta{display:flex;justify-content:center;margin-top:26px}
+@media(max-width:820px){.who-grid,.ask-grid{grid-template-columns:1fr}}
+/* الحفاظ على الحجم الأصلي للعناوين اللي اتغير مستواها لترتيب صحيح */
+main h2.keep-h3{font-size:19px;line-height:1.45}
+main h3.keep-h4,main h2.keep-h4,main h4.keep-h4{font-size:15px;line-height:1.55}
+html[data-theme="dark"] .who,html[data-theme="dark"] .ask{background:#0D1626;border-color:var(--line)}
+html[data-theme="dark"] .pg-cafe .who,html[data-theme="dark"] .pg-cafe .ask{background:#241812}
+html[data-theme="dark"] .pg-clinic .who,html[data-theme="dark"] .pg-clinic .ask{background:#0E1D1A}
+html[data-theme="dark"] .pg-gym .who,html[data-theme="dark"] .pg-gym .ask{background:#111214}
+html[data-theme="dark"] .demo-cta{background:#0A0F18}
+html[data-theme="dark"] .hero-line{color:#9DBBFF}
+
+/* استعادة تنسيق عناوين المنيو بعد تصحيح ترتيب العناوين (كانت h4 وبقت h3) */
+.pg-cafe .mg h3.keep-h4{font-size:16px;font-weight:900;display:flex;align-items:center;gap:9px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pg-cafe .mg h3.keep-h4 svg{width:20px;height:20px;fill:var(--terra);flex:none}
+/* أي أيقونة جوه عنوان اتغير مستواه متكبرش */
+main h2.keep-h3 svg,main h3.keep-h4 svg,main h2.keep-h4 svg{width:20px;height:20px}
