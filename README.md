@@ -27,3 +27,26 @@ Static Arabic (RTL) landing pages, no build step and no dependencies.
 ## Content
 
 Prices, hours and addresses on the demo pages come from each business's public website and are noted as samples. They are not offers from this repository.
+
+## Security
+
+GitHub Pages does not read `_headers`, and it does not let a repository set
+response headers: requesting `/_headers` on the live site returns 404. The rules
+in that file are inert here, so there is no `Content-Security-Policy` header and
+no `X-Frame-Options`. The file is kept for hosts that do read it (Netlify,
+Cloudflare Pages).
+
+What protects the pages on GitHub Pages today:
+
+- **Meta CSP.** The same policy as `_headers`, repeated in `<head>` of all five
+  pages. Browsers ignore `frame-ancestors` inside a meta tag, so the policy on
+  its own does not stop framing.
+- **`assets/frame-guard.js`.** Loaded in `<head>` of every page, before any
+  content is parsed. When the page is inside a frame it sets `hidden` and
+  `is-framed` on `<html>`, and `base.css` hides the page. It also tries to break
+  out of the frame; browsers block cross-origin top navigation without a user
+  gesture, so the hiding is the real defence.
+
+Residual risk: with JavaScript disabled a page can still be framed. Closing that
+needs response headers, which means a host other than GitHub Pages or a proxy in
+front of it.

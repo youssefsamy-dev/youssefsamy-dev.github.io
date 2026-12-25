@@ -1,3 +1,13 @@
+# تنبيه: الملف ده GitHub Pages بيتجاهله بالكامل، ومش بيقدمه (طلب /_headers بيرجع 404).
+# يعني كل السطور اللي تحت مش شغالة على الاستضافة الحالية: مفيش CSP header ولا
+# X-Frame-Options ولا frame-ancestors. الحماية الفعلية على Pages هي:
+#   1) meta CSP جوّه <head> كل صفحة (نفس السياسة اللي تحت، من غير frame-ancestors
+#      لأن المتصفح بيتجاهلها في الميتا)،
+#   2) assets/frame-guard.js + قاعدة .is-framed في base.css — دول اللي بيمنعوا
+#      تضمين الصفحات في iframe.
+# الملف بيتساب هنا لأنه بيشتغل على أي استضافة بتقرأ _headers (Netlify، Cloudflare Pages).
+# التفاصيل في README تحت "Security".
+
 /*
   Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'none'
   X-Content-Type-Options: nosniff

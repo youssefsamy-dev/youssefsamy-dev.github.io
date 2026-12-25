@@ -56,3 +56,8 @@ bdi{unicode-bidi:isolate}
 @media(max-width:900px){.photos{grid-template-columns:1fr 1fr}}
 .ai-line{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.85;background:rgba(0,0,0,.04);border-inline-start:3px solid currentColor}
 .ai-line b{flex:none;font-weight:800}
+
+/* إخفاء الصفحة بالكامل لو اتضمنت في iframe — assets/frame-guard.js
+   بيضيف الكلاس ده على <html> في الـhead. GitHub Pages مش بيسمح
+   بهيدر frame-ancestors، وده البديل الفعلي. */
+html.is-framed{display:none!important}
