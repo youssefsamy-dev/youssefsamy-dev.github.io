@@ -1,4 +1,5 @@
-/* صفحة 404 — نفس هوية الموقع، بدون أي صور أو سكربت */
+/* صفحة 404 — نفس هوية الموقع، بدون صور. theme.js بيتحمّل عشان الصفحة
+   تحترم وضع الجهاز (فاتح/غامق) زي باقي الصفحات. */
 .nf-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;
   background:radial-gradient(900px 420px at 80% -10%,rgba(18,183,106,.10),transparent 62%),
              radial-gradient(700px 380px at 5% 110%,rgba(37,99,235,.10),transparent 60%),#FBFCFE}
@@ -13,4 +14,18 @@
 .nf-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;
   font-weight:800;font-size:14.5px;text-decoration:none;color:#0B1220;background:#fff;border:1.5px solid #D8DFEA}
 .nf-btn-main{background:#12B76A;border-color:#12B76A;color:#062015}
-.nf-note{font-size:13px;line-height:1.8;color:#7A8798;margin:0}
+.nf-note{font-size:13px;line-height:1.8;color:#63707F;margin:0}
+.nf-note a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.nf-note a:hover{color:#0B1220}
+
+/* الوضع الغامق */
+html[data-theme="dark"] .nf-body{background:radial-gradient(900px 420px at 80% -10%,rgba(18,183,106,.14),transparent 62%),radial-gradient(700px 380px at 5% 110%,rgba(37,99,235,.16),transparent 60%),#080D16}
+html[data-theme="dark"] .nf-logo{color:#E9EFF9}
+html[data-theme="dark"] .nf-logo .mk{background:#2B62F0}
+html[data-theme="dark"] .nf-logo small{color:#A3B1C6}
+html[data-theme="dark"] .nf-code,html[data-theme="dark"] .nf-title{color:#E9EFF9}
+html[data-theme="dark"] .nf-text{color:#C7D2E4}
+html[data-theme="dark"] .nf-btn{background:#0F1928;border-color:#232E40;color:#E9EFF9}
+html[data-theme="dark"] .nf-btn-main{background:#12B76A;border-color:#12B76A;color:#062015}
+html[data-theme="dark"] .nf-note{color:#A3B1C6}
+html[data-theme="dark"] .nf-note a:hover{color:#E9EFF9}
