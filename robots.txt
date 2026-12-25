@@ -5,7 +5,6 @@ Allow: /index.html
 Disallow: /dentpro.html
 Disallow: /towngym.html
 Disallow: /walm.html
-Disallow: /shots/
 
 Sitemap: https://youssefsamy-dev.github.io/sitemap.xml
 
