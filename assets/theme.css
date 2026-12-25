@@ -26,7 +26,7 @@ html[data-theme-mode="dark"] .theme-toggle .i-dark{display:block}
 /* زرار عايم في الركن (مش جوه الهيدر عشان ميزحمش زرار واتساب)، وفوق الشريط السفلي على الموبايل */
 .theme-toggle{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;box-shadow:0 12px 30px -14px rgba(0,0,0,.55)}
 @media(max-width:860px){
-  .pg-gym .theme-toggle,.pg-cafe .theme-toggle,.pg-clinic .theme-toggle{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .pg-index .theme-toggle,.pg-gym .theme-toggle,.pg-cafe .theme-toggle,.pg-clinic .theme-toggle{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 }
 
 
