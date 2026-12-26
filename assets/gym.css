@@ -27,7 +27,7 @@ h1,h2,h3,h4{font-family:'Tajawal','Cairo',sans-serif;font-weight:800}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(60% 60% at 70% 20%,#000,transparent);pointer-events:none}
 .hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,50px);align-items:center}
 .eyebrow{background:rgba(200,247,81,.1);color:var(--lime);border:1px solid rgba(200,247,81,.28);font-family:'Cairo'}
-h1{font-size:clamp(34px,5.4vw,62px);line-height:1.18;font-weight:800;margin-top:16px}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.32;font-weight:800;margin-top:16px}
 h1 span{color:var(--lime)}
 .lead{margin-top:16px;font-family:'Cairo';font-size:clamp(15px,1.7vw,17px);line-height:1.95;color:var(--muted);max-width:32em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
