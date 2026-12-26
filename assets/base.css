@@ -61,3 +61,23 @@ bdi{unicode-bidi:isolate}
    بيضيف الكلاس ده على <html> في الـhead. GitHub Pages مش بيسمح
    بهيدر frame-ancestors، وده البديل الفعلي. */
 html.is-framed{display:none!important}
+
+/* ===== مؤشر «الحالة الآن» (assets/status.js) =====
+   الألوان كلها من درجات الهوية الموجودة: الأخضر --ok، الأصفر/الذهبي،
+   والأحمر الطوبي. النص نفسه بلون الصفحة (تباين مضمون)، واللون في النقطة
+   وحواف الحبة بس — والحالة مكتوبة كلمة، فمفيش اعتماد على اللون لوحده.
+   min-height محجوز قبل ما الـJS يشتغل عشان مفيش layout shift. */
+.live-status{--st:#0E9F6E;--st-bg:rgba(14,159,110,.10);--st-line:rgba(14,159,110,.34);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px;margin-top:14px}
+.live-status[data-state="mid"]{--st:#B58A00;--st-bg:rgba(201,162,39,.14);--st-line:rgba(201,162,39,.42)}
+.live-status[data-state="busy"]{--st:#B85C38;--st-bg:rgba(184,92,56,.12);--st-line:rgba(184,92,56,.38)}
+html[data-theme="dark"] .live-status{--st:#3ED598;--st-bg:rgba(62,213,152,.14);--st-line:rgba(62,213,152,.36)}
+html[data-theme="dark"] .live-status[data-state="mid"]{--st:#E0BB4A;--st-bg:rgba(224,187,74,.16);--st-line:rgba(224,187,74,.40)}
+html[data-theme="dark"] .live-status[data-state="busy"]{--st:#E4895C;--st-bg:rgba(228,137,92,.16);--st-line:rgba(228,137,92,.40)}
+.live-pill{display:inline-flex;align-items:center;gap:9px;max-width:100%;
+  padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.4;
+  color:inherit;background:var(--st-bg);border:1px solid var(--st-line)}
+.live-pill b{font-weight:900}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--st);flex:none;box-shadow:0 0 0 3px var(--st-bg)}
+.live-txt{min-width:0}
+.live-note{font-size:11.5px;font-weight:700;letter-spacing:.2px;opacity:.72}

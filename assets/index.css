@@ -94,3 +94,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .about-text p{font-size:clamp(15px,1.7vw,17px);line-height:2.05;color:var(--ink2);margin-top:14px}
 .about-text p:first-child{margin-top:0}
 .about-sec{padding-block:clamp(34px,5vw,64px)}
+
+/* لينك جوه قائمة الميزات (سطر مؤشر الحالة) */
+.offer ul a{font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.offer ul a:hover{color:var(--brand)}
