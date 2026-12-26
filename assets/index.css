@@ -98,3 +98,8 @@ h1 em{font-style:normal;color:var(--brand)}
 /* لينك جوه قائمة الميزات (سطر مؤشر الحالة) */
 .offer ul a{font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .offer ul a:hover{color:var(--brand)}
+
+/* قوائم النقاط في صفحات الخدمة */
+.ticks{display:grid;gap:12px;margin-top:18px;max-width:840px}
+.ticks li{display:flex;gap:11px;font-size:15.5px;line-height:1.9;color:var(--ink2)}
+.ticks li::before{content:"";width:16px;height:16px;flex:none;margin-top:8px;border-radius:50%;background:var(--brand-soft);border:1.5px solid var(--brand)}
