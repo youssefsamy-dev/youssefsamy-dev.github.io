@@ -1,11 +1,7 @@
-# البورتفوليو بس هو اللي يتزحف. صفحات الديمو التلاتة noindex ومستبعدة.
+# البورتفوليو هو اللي بيتفهرس. صفحات الديمو التلاتة عليها <meta name="robots" content="noindex">
+# فسايبينها مفتوحة للزحف: Disallow بيمنع جوجل يقرا الصفحة، وبالتالي مش هيشوف الـnoindex
+# وساعتها ممكن تظهر في النتائج كسطر فاضي. المنع الصح هنا هو noindex نفسه.
 User-agent: *
 Allow: /
-Allow: /index.html
-Disallow: /dentpro.html
-Disallow: /towngym.html
-Disallow: /walm.html
 
 Sitemap: https://youssefsamy-dev.github.io/sitemap.xml
-
-# صفحات الديمو نفسها فيها <meta name="robots" content="noindex, nofollow">
