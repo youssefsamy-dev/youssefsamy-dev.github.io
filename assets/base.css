@@ -91,14 +91,14 @@ html[data-theme="dark"] .live-status[data-state="busy"]{--st:#E4895C;--st-bg:rgb
 .pkgbar-note{margin:3px 0 0;font-size:11.5px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.66)}
 .pkgbar-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#F5C518;color:#0B1220;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:800;white-space:nowrap}
 .pkgbar-btn:hover{filter:brightness(1.06)}
-body.has-pkgbar{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-body.has-pkgbar .theme-toggle{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body.has-pkgbar{padding-bottom:calc(var(--pkgbar-h,64px) + 12px + env(safe-area-inset-bottom,0px))}
+body.has-pkgbar .theme-toggle{bottom:calc(var(--pkgbar-h,76px) + 24px + env(safe-area-inset-bottom,0px))}
 @media(max-width:430px){
   .pkgbar-in{gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
   .pkgbar-main{font-size:12.8px}
   .pkgbar-note{font-size:11px}
   .pkgbar-btn{padding:9px 13px;font-size:12.5px}
-  body.has-pkgbar{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  body.has-pkgbar{padding-bottom:calc(var(--pkgbar-h,74px) + 12px + env(safe-area-inset-bottom,0px))}
 }
 
 .note a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
