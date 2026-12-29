@@ -1,0 +1,66 @@
+/* ===== الوضع الليلي / الفاتح — خاص بصفحات cafe فقط (pg-cafe) =====
+   بيتحمّل بعد assets/theme.css. */
+
+
+/* قسم «إيه اللي بيتغير» في الوضع الغامق لكل الصفحات النموذجية */
+html[data-theme="dark"] .pg-cafe .wc{background:#1D1310;color:#F3E7DC;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .pg-cafe .wc .panel,
+html[data-theme="dark"] .pg-clinic .wc .panel{background:rgba(255,255,255,.06)}
+
+/* =====================================================================
+   3) walm.html — هوية كافيه (كريمي/إسبريسو/تيراكوتا)
+   ===================================================================== */
+.pg-cafe .theme-toggle{background:#fff;border-color:var(--line);color:var(--terra)}
+.pg-cafe .theme-toggle:hover{background:#FBEFE6;border-color:var(--terra)}
+html[data-theme="dark"] .pg-cafe .theme-toggle{background:#241812;border-color:#3A2A22;color:#E4895C}
+html[data-theme="dark"] .pg-cafe .theme-toggle:hover{background:#2E1F18;border-color:#E4895C}
+
+html[data-theme="dark"] body.pg-cafe{
+  --bg:#15100D; --cream:#211812; --espresso:#F3E7DC; --brown:#DCC9BC;
+  --terra:#E4895C; --terra-2:#F0A47C; --gold:#E0BB4A; --line:#33241D; --muted:#B49C8E;
+  background:var(--bg);color:var(--espresso);
+}
+html[data-theme="dark"] .pg-cafe .hd{background:rgba(21,16,13,.9)}
+html[data-theme="dark"] .pg-cafe .logo .mk{background:#3A241B}
+html[data-theme="dark"] .pg-cafe .logo .mk svg{fill:#F3E7DC}
+html[data-theme="dark"] .pg-cafe .nav{color:#DCC9BC}
+html[data-theme="dark"] .pg-cafe .nav a:hover{color:#E4895C}
+html[data-theme="dark"] .pg-cafe .btn-terra{background:#B85C38;color:#fff;box-shadow:0 12px 26px -14px rgba(184,92,56,.9)}
+html[data-theme="dark"] .pg-cafe .btn-terra:hover{background:#A44E2D}
+html[data-theme="dark"] .pg-cafe .btn-out{background:#241812;border-color:var(--line);color:var(--espresso)}
+html[data-theme="dark"] .pg-cafe .btn-out:hover{border-color:var(--terra);color:var(--terra)}
+html[data-theme="dark"] .pg-cafe .hero::before{background:radial-gradient(closest-side,rgba(217,131,87,.20),transparent 70%)}
+html[data-theme="dark"] .pg-cafe .eyebrow{background:#241812;border-color:var(--line);color:#E4895C}
+html[data-theme="dark"] .pg-cafe .pill{background:#241812;border-color:var(--line);color:#DCC9BC}
+html[data-theme="dark"] .pg-cafe .pill svg{fill:#E4895C}
+html[data-theme="dark"] .pg-cafe .menu-card{background:#241812;border-color:var(--line);box-shadow:0 26px 60px -34px rgba(0,0,0,.9)}
+html[data-theme="dark"] .pg-cafe .bar{background:#0E0A08;color:#F3E7DC}
+html[data-theme="dark"] .pg-cafe .bar-in{background:rgba(255,255,255,.12)}
+html[data-theme="dark"] .pg-cafe .bar-in div{background:#0E0A08}
+html[data-theme="dark"] .pg-cafe .bar-in span{color:#C6B2A6}
+html[data-theme="dark"] .pg-cafe .mg{background:#241812;border-color:var(--line)}
+html[data-theme="dark"] .pg-cafe .story{background:#1C1410;border-color:var(--line)}
+html[data-theme="dark"] .pg-cafe .story p{color:#DCC9BC}
+html[data-theme="dark"] .pg-cafe .story blockquote{color:#F3E7DC}
+html[data-theme="dark"] .pg-cafe .wy{background:#241812;border-color:var(--line)}
+html[data-theme="dark"] .pg-cafe .wy .ic{background:rgba(228,137,92,.18)}
+html[data-theme="dark"] .pg-cafe .vc{background:#241812;border-color:var(--line)}
+html[data-theme="dark"] .pg-cafe .vmap{background:linear-gradient(150deg,#0E0A08,#3B241C);color:#F3E7DC}
+html[data-theme="dark"] .pg-cafe .vmap p{color:#D9C7BC}
+html[data-theme="dark"] .pg-cafe .band{background:#A24A2A;color:#fff}
+html[data-theme="dark"] .pg-cafe .band p{color:#FBE7DC}
+html[data-theme="dark"] .pg-cafe .ft b{color:var(--espresso)}
+html[data-theme="dark"] .pg-cafe .note{color:#A08B80}
+html[data-theme="dark"] .pg-cafe .sc0a16ccb{background:rgba(21,16,13,.95);border-color:var(--line)}
+html[data-theme="light"] .pg-cafe .note{color:#826C61}
+/* شريط الكافيه: نص كريمي على #B85C38 كان 3.80:1 -> خلفية #A24A2A = 4.95:1 */
+html[data-theme="light"] .pg-cafe .band{background:#A24A2A}
+html[data-theme="light"] .pg-cafe .band p{color:#FBE7DC}
+html[data-theme="dark"] .pg-cafe .who,html[data-theme="dark"] .pg-cafe .ask{background:#241812}
+
+/* استعادة تنسيق عناوين المنيو بعد تصحيح ترتيب العناوين (كانت h4 وبقت h3) */
+.pg-cafe .mg h3.keep-h4{font-size:16px;font-weight:900;display:flex;align-items:center;gap:9px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pg-cafe .mg h3.keep-h4 svg{width:20px;height:20px;fill:var(--terra);flex:none}
+@media(max-width:860px){
+
+  .pg-index .theme-toggle,.pg-gym .theme-toggle,.pg-cafe .theme-toggle,.pg-clinic .theme-toggle{bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
