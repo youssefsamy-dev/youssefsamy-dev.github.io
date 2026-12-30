@@ -1,0 +1,11 @@
+/* هوية لونية للعيادة + أنماط صغيرة مش موجودة في clinic.css */
+:root{--teal:#1B4F8A;--mint:#4C9BE8;--mint-2:#CFE4FA}
+html[data-theme="dark"] body.pg-clinic{--teal:#7CC0F5;--mint:#4C9BE8;--mint-2:#12304F}
+
+/* الأسئلة الشائعة */
+.faq{display:grid;gap:12px}
+.fq{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.fq h3{font-size:15.5px;font-weight:800;line-height:1.6}
+.fq p{margin-top:8px;font-size:14px;line-height:1.95;color:var(--ink-2);opacity:.85}
+html[data-theme="dark"] .pg-clinic .fq{background:#0E1D1A;border-color:var(--line)}
+html[data-theme="dark"] .pg-clinic .fq p{color:var(--ink-2);opacity:.8}
