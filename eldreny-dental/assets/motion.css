@@ -1,0 +1,59 @@
+/* ===== الحركة مع السكرول — الأنماط (التشغيل في assets/motion.js) =====
+   مفيش أي حالة مخفية هنا قبل ما الـJS يشتغل:
+   كل القواعد معلّقة على html[data-motion] اللي بيتحط من motion.js في الرانتايم.
+   يعني بدون JS (أو لو الملف فشل تحميله) المحتوى ظاهر 100% ومفيش أي إخفاء.
+   وكل حاجة كمان جوه prefers-reduced-motion: no-preference. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* --- الحالة الابتدائية: بس لما الـJS يكون شغال --- */
+  html[data-motion] .rv {
+    opacity: 0;
+    transition:
+      opacity .42s ease,
+      transform .42s cubic-bezier(.22, .7, .2, 1);
+  }
+  html[data-motion="low"] .rv { transform: translate3d(0, 10px, 0); }
+  html[data-motion="mid"] .rv,
+  html[data-motion="high"] .rv { transform: translate3d(0, 16px, 0); }
+
+  /* --- الحالة النهائية --- */
+  html[data-motion] .rv.rv-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* --- stagger لعناصر القسم: متوسط وقوي بس --- */
+  html[data-motion="mid"] .rv .wrap > *,
+  html[data-motion="high"] .rv .wrap > * {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity .38s ease,
+      transform .38s cubic-bezier(.22, .7, .2, 1);
+  }
+  html[data-motion="mid"] .rv.rv-in .wrap > *,
+  html[data-motion="high"] .rv.rv-in .wrap > * {
+    opacity: 1;
+    transform: none;
+  }
+  html[data-motion="mid"] .rv.rv-in .wrap > *:nth-child(2),
+  html[data-motion="high"] .rv.rv-in .wrap > *:nth-child(2) { transition-delay: .06s; }
+  html[data-motion="mid"] .rv.rv-in .wrap > *:nth-child(3),
+  html[data-motion="high"] .rv.rv-in .wrap > *:nth-child(3) { transition-delay: .12s; }
+  html[data-motion="mid"] .rv.rv-in .wrap > *:nth-child(4),
+  html[data-motion="high"] .rv.rv-in .wrap > *:nth-child(4) { transition-delay: .18s; }
+  html[data-motion="mid"] .rv.rv-in .wrap > *:nth-child(n+5),
+  html[data-motion="high"] .rv.rv-in .wrap > *:nth-child(n+5) { transition-delay: .24s; }
+
+  /* --- التصنيف العالي: تكبير ثابت للصور عشان البارالاكس ميعملش فراغ --- */
+  html[data-motion="high"] .photos img { transform: scale(1.08); }
+}
+
+/* ===== تصحيح مسار روابط الأقسام (#services وخلافه) =====
+   الهيدر ثابت (sticky) وارتفاعه ~78px، والأقسام مكانش عندها scroll-margin،
+   فالقفزة كانت بتنزّل عنوان القسم تحت الهيدر. */
+main > section[id] {
+  scroll-margin-top: 96px;
+}
